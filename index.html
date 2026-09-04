@@ -10,14 +10,19 @@
 <style>
   :root {
     --bg: #0a0e14;
+    --bg-glow: radial-gradient(circle at 20% 0%, rgba(94, 234, 212, 0.08), transparent 45%);
     --surface: #131a24;
     --surface-2: #1a2230;
     --border: #232d3b;
+    --border-hover: #32405540;
     --text: #e8eaed;
     --text-dim: #8b96a5;
     --teal: #5eead4;
+    --teal-dim: #5eead422;
     --amber: #f5a623;
+    --amber-dim: #f5a62322;
     --radius: 10px;
+    --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
   }
 
   * { box-sizing: border-box; }
@@ -26,7 +31,8 @@
 
   body {
     margin: 0;
-    background: var(--bg);
+    background: var(--bg) var(--bg-glow);
+    background-attachment: fixed;
     color: var(--text);
     font-family: 'Inter', system-ui, sans-serif;
     line-height: 1.6;
@@ -34,6 +40,17 @@
 
   .mono {
     font-family: 'IBM Plex Mono', monospace;
+  }
+
+  ::selection {
+    background: var(--teal-dim);
+    color: var(--text);
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   /* ---------- Layout ---------- */
@@ -51,6 +68,7 @@
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
+    background: linear-gradient(180deg, rgba(94, 234, 212, 0.03), transparent 30%);
   }
 
   .headshot-wrap {
@@ -59,6 +77,7 @@
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-dim), var(--shadow);
     margin-bottom: 20px;
     background: var(--surface-2);
     display: flex;
@@ -105,6 +124,7 @@
     min-height: 2.6em;
     display: flex;
     align-items: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
   }
 
   .status-line .cursor {
@@ -119,7 +139,7 @@
 
   @keyframes blink { 50% { opacity: 0; } }
 
-  nav { display: flex; flex-direction: column; gap: 4px; }
+  nav { display: flex; flex-direction: column; gap: 2px; }
 
   nav a {
     color: var(--text-dim);
@@ -127,7 +147,8 @@
     font-size: 0.92rem;
     padding: 9px 10px;
     border-radius: 6px;
-    transition: background 0.15s, color 0.15s;
+    border-left: 2px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
     font-weight: 500;
   }
 
@@ -146,6 +167,7 @@
   nav a.active {
     background: var(--surface-2);
     color: var(--text);
+    border-left-color: var(--teal);
   }
 
   .sidebar-footer {
@@ -176,8 +198,7 @@
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.78rem;
     color: var(--amber);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.02em;
     margin-bottom: 10px;
   }
 
@@ -185,9 +206,10 @@
     font-size: 1.7rem;
     margin: 0 0 20px;
     font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
-  p { color: var(--text); }
+  p { color: var(--text); max-width: 62ch; }
   section p { color: #c6cdd6; }
 
   .pill-row {
@@ -205,6 +227,12 @@
     color: var(--teal);
     padding: 6px 12px;
     border-radius: 999px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .pill:hover {
+    border-color: var(--teal);
+    background: var(--surface-2);
   }
 
   .card {
@@ -213,6 +241,11 @@
     border-radius: var(--radius);
     padding: 22px 24px;
     margin-bottom: 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    border-color: var(--border-hover);
   }
 
   .card h3 {
@@ -257,7 +290,13 @@
   }
 
   .path-step.done .path-dot { background: var(--teal); }
-  .path-step.current .path-dot { border-color: var(--amber); background: var(--amber); }
+
+  .path-step.current .path-dot {
+    border-color: var(--amber);
+    background: var(--amber);
+    box-shadow: 0 0 0 4px var(--amber-dim);
+  }
+
   .path-step.future .path-dot { border-color: var(--text-dim); }
 
   .path-step::before {
@@ -381,7 +420,7 @@
     <section id="about">
       <div class="eyebrow">// about</div>
       <h2>Who am I?</h2>
-      <p>I’m transitioning into IT after years working hands-on in trades and food service — glazing, plumbing assistance, construction, and kitchens. Those roles taught me how to diagnose problems quickly, work under pressure, and see tasks through to completion. I’m now applying that same mindset to IT support, networking, and security, supported by CompTIA A+ and Security+ certifications and hands-on lab work.</p>
+      <p>I’m transitioning into IT after years working hands-on in the trades — glazing, plumbing assistance, and construction. Those roles taught me how to diagnose problems quickly, work under pressure, and see tasks through to completion. I’m now applying that same mindset to IT support, networking, and security, supported by CompTIA A+ and Security+ certifications and hands-on lab work.</p>
       <p>Outside of work, I keep things simple: family, a few solid hobbies, and steady progress toward a career in tech.</p>
     </section>
 
@@ -392,8 +431,8 @@
         <div class="path-step done">
           <div class="path-dot"></div>
           <div>
-            <div class="path-label">Trades &amp; food service</div>
-            <div class="path-sub">Glazier, plumbing assistant, construction, kitchens — teamwork, troubleshooting, working under pressure</div>
+            <div class="path-label">Trades</div>
+            <div class="path-sub">Glazier, plumbing assistant, construction — teamwork, troubleshooting, working under pressure</div>
           </div>
         </div>
         <div class="path-step done">
@@ -403,18 +442,18 @@
             <div class="path-sub">Foundational IT and security certifications, earned</div>
           </div>
         </div>
-        <div class="path-step current">
+        <div class="path-step done">
           <div class="path-dot"></div>
           <div>
             <div class="path-label">Per Scholas IT Support Program</div>
-            <div class="path-sub">Currently enrolled — building toward help desk and IT support roles</div>
+            <div class="path-sub">Graduated August 2026 — help desk and IT support foundations</div>
           </div>
         </div>
-        <div class="path-step future">
+        <div class="path-step current">
           <div class="path-dot"></div>
           <div>
-            <div class="path-label">B.S. Cloud &amp; Network Engineering (WGU)</div>
-            <div class="path-sub">Planned, using credit transfer from certs and coursework already completed</div>
+            <div class="path-label">WGU</div>
+            <div class="path-sub">Currently enrolled, working toward a B.S. in Cloud and Network Engineering</div>
           </div>
         </div>
       </div>
@@ -466,8 +505,8 @@
       <div class="eyebrow">// contact</div>
       <h2>Let's Connect</h2>
       <div class="contact-grid">
-        <div>Email: <a class="contact-link" href="mailto:youremail@example.com">Brandonh64739@gmail.com</a></div>
-        <div>LinkedIn: <a class="contact-link" href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">https://www.linkedin.com/in/brandon-harrison-101-/</a></div>
+        <div>Email: <a class="contact-link" href="mailto:Brandonh64739@gmail.com">Brandonh64739@gmail.com</a></div>
+        <div>LinkedIn: <a class="contact-link" href="https://www.linkedin.com/in/brandon-harrison-101-/" target="_blank" rel="noopener">https://www.linkedin.com/in/brandon-harrison-101-/</a></div>
         <div>GitHub: <a class="contact-link" href="https://github.com/BrandTechIT" target="_blank" rel="noopener">https://github.com/BrandTechIT</a></div>
       </div>
     </section>
