@@ -261,6 +261,20 @@
     margin-bottom: 10px;
   }
 
+  .card .meta.in-progress {
+    color: var(--amber);
+  }
+
+  .card ul {
+    color: #c6cdd6;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .card ul li + li {
+    margin-top: 4px;
+  }
+
   .path {
     display: flex;
     flex-direction: column;
@@ -402,11 +416,12 @@
     <nav>
       <a href="#about"><span class="tag">01</span>About</a>
       <a href="#path"><span class="tag">02</span>Career Path</a>
-      <a href="#skills"><span class="tag">03</span>Skills</a>
-      <a href="#certs"><span class="tag">04</span>Certifications</a>
-      <a href="#projects"><span class="tag">05</span>Projects</a>
-      <a href="#hobbies"><span class="tag">06</span>Outside Work</a>
-      <a href="#contact"><span class="tag">07</span>Contact</a>
+      <a href="#experience"><span class="tag">03</span>Experience</a>
+      <a href="#projects"><span class="tag">04</span>Projects</a>
+      <a href="#certs"><span class="tag">05</span>Certifications</a>
+      <a href="#skills"><span class="tag">06</span>Skills</a>
+      <a href="#hobbies"><span class="tag">07</span>Outside Work</a>
+      <a href="#contact"><span class="tag">08</span>Contact</a>
     </nav>
 
     <div class="sidebar-footer">
@@ -449,6 +464,13 @@
             <div class="path-sub">Graduated August 2026 — help desk and IT support foundations</div>
           </div>
         </div>
+        <div class="path-step done">
+          <div class="path-dot"></div>
+          <div>
+            <div class="path-label">IT Field Technician (Contract)</div>
+            <div class="path-sub">Abacus, NJ — hospital IT hardware audits, Sept–Oct 2026</div>
+          </div>
+        </div>
         <div class="path-step current">
           <div class="path-dot"></div>
           <div>
@@ -459,16 +481,29 @@
       </div>
     </section>
 
-    <section id="skills">
-      <div class="eyebrow">// skills</div>
-      <h2>What I work with</h2>
-      <div class="pill-row">
-        <span class="pill">Windows Server</span>
-        <span class="pill">Active Directory</span>
-        <span class="pill">Networking Fundamentals</span>
-        <span class="pill">Troubleshooting</span>
-        <span class="pill">Security Fundamentals</span>
-        <span class="pill">Hardware Diagnostics</span>
+    <section id="experience">
+      <div class="eyebrow">// experience</div>
+      <h2>Recent work</h2>
+      <div class="card">
+        <h3>IT Field Technician (Contract)</h3>
+        <div class="meta">Abacus, NJ · September 2026 – October 2026</div>
+        <ul style="margin:0; padding-left: 20px;">
+          <li>Conducted IT hardware audits in hospital settings to support accurate equipment inventory records</li>
+          <li>Recorded equipment manufacturers, models, serial numbers, and asset tags</li>
+          <li>Documented rack layouts and equipment placement using standardized worksheets</li>
+          <li>Identified and documented network equipment, patch panels, and backup power units</li>
+          <li>Coordinated with team members and hospital contacts to access assigned areas and complete audit documentation</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="eyebrow">// projects</div>
+      <h2>Hands-on work</h2>
+      <div class="card">
+        <h3>Active Directory Home Lab</h3>
+        <div class="meta">VirtualBox · Windows Server 2019 · Windows 10 Pro</div>
+        <p style="margin:0;">Built a self-hosted lab with user and group management, password reset workflows, and an organizational unit (OU) structure — practical, hands-on practice with the same tools used in real help desk and sysadmin environments.</p>
       </div>
     </section>
 
@@ -483,15 +518,34 @@
         <h3>CompTIA A+</h3>
         <div class="meta">Certified</div>
       </div>
+      <div class="card">
+        <h3>Google IT Support Professional Certificate</h3>
+        <div class="meta">Certified</div>
+      </div>
+      <div class="card">
+        <h3>ITIL v4</h3>
+        <div class="meta">Certified</div>
+      </div>
+      <div class="card">
+        <h3>Linux Essentials</h3>
+        <div class="meta">Certified</div>
+      </div>
+      <div class="card">
+        <h3>CompTIA Network+</h3>
+        <div class="meta in-progress">In Progress</div>
+      </div>
     </section>
 
-    <section id="projects">
-      <div class="eyebrow">// projects</div>
-      <h2>Hands-on work</h2>
-      <div class="card">
-        <h3>Active Directory Home Lab</h3>
-        <div class="meta">VirtualBox · Windows Server 2019 · Windows 10 Pro</div>
-        <p style="margin:0;">Built a self-hosted lab with user and group management, password reset workflows, and an organizational unit (OU) structure — practical, hands-on practice with the same tools used in real help desk and sysadmin environments.</p>
+    <section id="skills">
+      <div class="eyebrow">// skills</div>
+      <h2>What I work with</h2>
+      <div class="pill-row">
+        <span class="pill">Windows Server</span>
+        <span class="pill">Active Directory</span>
+        <span class="pill">Networking Fundamentals</span>
+        <span class="pill">Troubleshooting</span>
+        <span class="pill">Security Fundamentals</span>
+        <span class="pill">Hardware Diagnostics</span>
       </div>
     </section>
 
