@@ -56,7 +56,7 @@
   /* ---------- Layout ---------- */
   .layout {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 300px minmax(0, 1fr);
     min-height: 100vh;
   }
 
@@ -64,7 +64,9 @@
     position: sticky;
     top: 0;
     height: 100vh;
-    padding: 48px 32px;
+    padding: 28px 24px;
+    overflow-y: auto;
+    scrollbar-width: thin;
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -78,7 +80,8 @@
     overflow: hidden;
     border: 2px solid var(--teal);
     box-shadow: 0 0 0 4px var(--teal-dim), var(--shadow);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
     background: var(--surface-2);
     display: flex;
     align-items: center;
@@ -108,7 +111,7 @@
   .role-line {
     color: var(--text-dim);
     font-size: 0.85rem;
-    margin: 0 0 28px;
+    margin: 0 0 16px;
   }
 
   /* Signature element: typed status line */
@@ -120,7 +123,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 10px 12px;
-    margin-bottom: 36px;
+    margin-bottom: 18px;
     min-height: 2.6em;
     display: flex;
     align-items: center;
@@ -145,7 +148,7 @@
     color: var(--text-dim);
     text-decoration: none;
     font-size: 0.92rem;
-    padding: 9px 10px;
+    padding: 6px 10px;
     border-radius: 6px;
     border-left: 2px solid transparent;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -182,6 +185,49 @@
     color: var(--teal);
     text-decoration: none;
   }
+
+  /* ---------- Sidebar certifications ---------- */
+  .sidebar-certs {
+    margin: 18px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .sidebar-certs h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--amber);
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+  .cert-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 9px;
+  }
+  .cert-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .cert-icon {
+    color: var(--teal);
+    flex: 0 0 16px;
+    font-weight: 600;
+  }
+  .cert-pending .cert-icon, .cert-status { color: var(--amber); }
+  .cert-status {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    margin-top: 3px;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .sidebar > * { flex-shrink: 0; }
+  .sidebar-footer { padding-top: 16px; }
 
   /* ---------- Main content ---------- */
   main {
@@ -368,6 +414,9 @@
     .sidebar {
       position: relative;
       height: auto;
+      overflow: visible;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
       flex-direction: row;
       align-items: center;
       gap: 16px;
@@ -389,6 +438,8 @@
       gap: 6px;
     }
 
+    .sidebar-certs { width: 100%; margin: 0; }
+    .cert-list { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
     main { padding: 40px 24px 80px; }
   }
 
@@ -418,11 +469,22 @@
       <a href="#path"><span class="tag">02</span>Career Path</a>
       <a href="#experience"><span class="tag">03</span>Experience</a>
       <a href="#projects"><span class="tag">04</span>Projects</a>
-      <a href="#certs"><span class="tag">05</span>Certifications</a>
-      <a href="#skills"><span class="tag">06</span>Skills</a>
-      <a href="#hobbies"><span class="tag">07</span>Outside Work</a>
-      <a href="#contact"><span class="tag">08</span>Contact</a>
+      <a href="#skills"><span class="tag">05</span>Skills</a>
+      <a href="#hobbies"><span class="tag">06</span>Outside Work</a>
+      <a href="#contact"><span class="tag">07</span>Contact</a>
     </nav>
+
+    <div class="sidebar-certs" aria-labelledby="certs-heading">
+      <h2 id="certs-heading">// certifications</h2>
+      <ul class="cert-list">
+        <li><span class="cert-icon" aria-hidden="true">✓</span><span>CompTIA Security+<span class="sr-only"> (Certified)</span></span></li>
+        <li><span class="cert-icon" aria-hidden="true">✓</span><span>CompTIA A+<span class="sr-only"> (Certified)</span></span></li>
+        <li><span class="cert-icon" aria-hidden="true">✓</span><span>Google IT Support Professional Certificate<span class="sr-only"> (Certified)</span></span></li>
+        <li><span class="cert-icon" aria-hidden="true">✓</span><span>ITIL v4<span class="sr-only"> (Certified)</span></span></li>
+        <li><span class="cert-icon" aria-hidden="true">✓</span><span>Linux Essentials<span class="sr-only"> (Certified)</span></span></li>
+        <li class="cert-pending"><span class="cert-icon" aria-hidden="true">◷</span><span>CompTIA Network+<span class="cert-status">In Progress</span></span></li>
+      </ul>
+    </div>
 
     <div class="sidebar-footer">
       Based in New Jersey<br>
@@ -507,35 +569,6 @@
       </div>
     </section>
 
-    <section id="certs">
-      <div class="eyebrow">// certifications</div>
-      <h2>Certifications</h2>
-      <div class="card">
-        <h3>CompTIA Security+</h3>
-        <div class="meta">Certified</div>
-      </div>
-      <div class="card">
-        <h3>CompTIA A+</h3>
-        <div class="meta">Certified</div>
-      </div>
-      <div class="card">
-        <h3>Google IT Support Professional Certificate</h3>
-        <div class="meta">Certified</div>
-      </div>
-      <div class="card">
-        <h3>ITIL v4</h3>
-        <div class="meta">Certified</div>
-      </div>
-      <div class="card">
-        <h3>Linux Essentials</h3>
-        <div class="meta">Certified</div>
-      </div>
-      <div class="card">
-        <h3>CompTIA Network+</h3>
-        <div class="meta in-progress">In Progress</div>
-      </div>
-    </section>
-
     <section id="skills">
       <div class="eyebrow">// skills</div>
       <h2>What I work with</h2>
@@ -576,18 +609,15 @@
   // Signature element: typed status line in the sidebar.
   // Visualizes the actual career sequence — this is a real progression, not decoration.
   const phrases = [
-    "‎ ‎ ‎ ‎ Certifications:‎‎‎",
-    "‎‎ ‎ ‎  ‎‎‎‎ ✔ CompTIA A+",
-    "‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎✔ CompTIA Security+"
-    "     ✔ Linux Essentials"
-    "     ✔ ITIL v4"
-    "     ✔ Google It Support Professional"
+    "IT Support",
+    "Cloud & Network Engineering",
+    "Currently studying Network+"
   ];
   const el = document.getElementById('typed-text');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reduceMotion) {
-    el.textContent = phrases.join('  ');
+    el.textContent = phrases[1];
   } else {
     let phraseIndex = 0;
     let charIndex = 0;
